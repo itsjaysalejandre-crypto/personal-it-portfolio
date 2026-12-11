@@ -1,16 +1,1 @@
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
+const key='jja_bank_queue_v1';let data=JSON.parse(localStorage.getItem(key)||'{"next":1,"waiting":[],"current":null,"done":[]}');const $=id=>document.getElementById(id);function save(){localStorage.setItem(key,JSON.stringify(data));render()}function render(){$('waiting').textContent=data.waiting.length;$('serving').textContent=data.current?data.current.number:'—';$('completed').textContent=data.done.length;$('current').textContent=data.current?`Now serving ${data.current.number} — ${data.current.name||'Customer'}`:'No customer is currently being served.';$('queue').innerHTML=data.waiting.length?data.waiting.map(x=>`<div class="item"><div><b>${x.number}</b><small>${esc(x.name||'Customer')}</small></div><span class="pill warn">WAITING</span></div>`).join(''):'<p class="empty">No waiting customers.</p>';$('history').innerHTML=data.done.length?data.done.slice(-5).reverse().map(x=>`<div class="item"><div><b>${x.number}</b><small>${esc(x.name||'Customer')}</small></div><span class="pill">DONE</span></div>`).join(''):'<p class="empty">No completed tickets yet.</p>'}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}$('issue').onclick=()=>{const name=$('customer').value.trim();const ticket={number:'A-'+String(data.next++).padStart(3,'0'),name};data.waiting.push(ticket);$('issued').textContent=`Your queue number is ${ticket.number}.`; $('customer').value='';save()};$('next').onclick=()=>{if(data.current){alert('Complete the current customer first.');return}if(!data.waiting.length){alert('There are no waiting customers.');return}data.current=data.waiting.shift();save()};$('complete').onclick=()=>{if(!data.current){alert('There is no active ticket.');return}data.done.push(data.current);data.current=null;save()};$('reset').onclick=()=>{if(confirm('Clear all queue tickets and history?')){data={next:1,waiting:[],current:null,done:[]};$('issued').textContent='Queue has been reset.';save()}};render();

@@ -1,0 +1,19 @@
+PORTFOLIO VIDEO DEMONSTRATION (ABOUT 2–3 MINUTES)
+
+1. Introduction
+"Good day. This is my Personal IT Portfolio. It contains a short introduction, the skills I am currently learning, and some of my academic project demonstrations."
+
+2. Portfolio overview
+"On the About Me section, I share my background as an IT student and my goal to improve my technical skills. The Skills section lists the technologies and tools I have been practicing."
+
+3. Bank Queue System
+"First is the Bank Queue System. A user can get a queue number. The counter can call the next customer and mark the current ticket as complete. The waiting list and completed tickets update automatically."
+
+4. BlueStar Express
+"Next is BlueStar Express. A user can select a route, date, and number of passengers, then view sample departure schedules. The reservation is simulated and can be viewed or cancelled."
+
+5. School Lost and Found
+"Last is the School Lost and Found system. Users can submit a lost or found item report, search reports, and mark an item as resolved."
+
+6. Closing
+"These projects are browser-based prototypes made for learning and demonstration. Thank you for viewing my portfolio."
